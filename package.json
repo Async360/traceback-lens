@@ -1,0 +1,11 @@
+{
+  "name": "traceback-lens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Client-side stack trace deobfuscator built on a from-scratch Source Map v3 consumer.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

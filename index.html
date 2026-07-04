@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>traceback-lens - deobfuscate a minified stack trace, in your browser</title>
+  <meta
+    name="description"
+    content="Paste a minified stack trace and its source map to resolve original file/line/column positions. Entirely client-side, nothing is ever uploaded."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>traceback-lens</h1>
+    <p class="tagline">
+      Resolve a minified stack trace back to real file/line/column positions
+      using its source map - entirely in your browser.
+    </p>
+  </header>
+
+  <main>
+    <section class="privacy-note">
+      <strong>Nothing you paste here ever leaves your browser.</strong>
+      There is no server, no upload, no analytics. The stack trace and the
+      source map are parsed and read locally with plain JavaScript, so you
+      never have to hand a proprietary source map to a third-party service
+      just to read one error.
+    </section>
+
+    <section class="inputs">
+      <div class="input-column">
+        <label for="stack-input">Stack trace</label>
+        <textarea
+          id="stack-input"
+          rows="12"
+          spellcheck="false"
+          placeholder="TypeError: x is not a function&#10;    at t (app.min.js:1:2841)&#10;    at HTMLButtonElement.n (app.min.js:1:3012)"
+        ></textarea>
+      </div>
+
+      <div class="input-column">
+        <label for="map-input">Source map (raw JSON)</label>
+        <textarea
+          id="map-input"
+          rows="12"
+          spellcheck="false"
+          placeholder='{"version":3,"sources":["src/app.js"],"names":[],"mappings":"..."}'
+        ></textarea>
+        <div class="file-picker">
+          <label for="map-file-input" class="file-picker-label">
+            or pick a local .map file
+          </label>
+          <input type="file" id="map-file-input" accept=".map,application/json" />
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="resolve-button" type="button">Resolve stack trace</button>
+      <p id="status" class="status" role="status"></p>
+    </div>
+
+    <section class="results">
+      <p id="empty-state" class="empty-state">
+        Results will appear here once you resolve a trace.
+      </p>
+      <table id="results-table" hidden>
+        <thead>
+          <tr>
+            <th>Generated frame</th>
+            <th>Original position</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </section>
+
+    <section class="about">
+      <h2>How this works</h2>
+      <p>
+        traceback-lens implements the
+        <a href="https://tc39.es/ecma426/" rel="noopener noreferrer">Source Map v3</a>
+        Base64-VLQ mappings decoder from scratch (see
+        <code>sourcemap-core.js</code>) and pairs it with a small parser for
+        common stack trace line formats. No part of this page depends on any
+        external library, CDN, or backend - open the page's source to verify.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://github.com/Async360/traceback-lens" rel="noopener noreferrer">
+      Source on GitHub
+    </a>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
